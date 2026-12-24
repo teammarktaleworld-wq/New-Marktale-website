@@ -1,5 +1,6 @@
 import { Plus } from 'lucide-react';
 import SplitText from './SplitText';
+import { JsonLd, faqSchema } from '@/lib/seo';
 
 interface FaqProps {
   title?: string;
@@ -12,6 +13,7 @@ export default function Faq({ title = 'Questions people ask', intro, items }: Fa
   if (items.length === 0) return null;
   return (
     <section className="bg-white">
+      <JsonLd data={faqSchema(items)} />
       <div className="wrap band grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
           <h2 className="t-title max-w-[10ch]"><SplitText>{title}</SplitText></h2>

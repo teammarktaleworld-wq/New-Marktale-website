@@ -21,26 +21,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.marktaleworld.com"),
 
   title: {
-    default: "MarkTale | Turning Your Tale Into Sales",
+    default: "Digital Marketing Agency in Delhi & Dubai | MarkTale",
     template: "%s | MarkTale",
   },
 
   description:
-    "MarkTale is a full-service digital marketing agency helping startups and businesses grow through branding, website development, SEO, social media marketing, Google Ads, Meta Ads, AI automation, and lead generation.",
-
-  keywords: [
-    "MarkTale",
-    "Digital Marketing Agency",
-    "Website Development",
-    "SEO",
-    "Google Ads",
-    "Meta Ads",
-    "Social Media Marketing",
-    "Branding",
-    "Lead Generation",
-    "Performance Marketing",
-    "AI Marketing",
-  ],
+    "MarkTale is a digital marketing agency in New Delhi and Dubai for SEO, website and app development, branding, social media and Google and Meta Ads.",
 
   authors: [
     {
@@ -52,43 +38,12 @@ export const metadata: Metadata = {
   creator: "MarkTale",
   publisher: "MarkTale",
 
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon.png", type: "image/png" },
-    ],
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
-
-  openGraph: {
-    title: "MarkTale | Turning Your Tale Into Sales",
-    description:
-      "Helping startups and brands grow through branding, websites, SEO, social media marketing, Google Ads, Meta Ads, AI automation, and lead generation.",
-    url: "https://www.marktaleworld.com",
-    siteName: "MarkTale",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/images/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "MarkTale",
-      },
-    ],
-  },
-
-  twitter: {
-    card: "summary_large_image",
-    title: "MarkTale | Turning Your Tale Into Sales",
-    description:
-      "Helping startups and brands grow through branding, websites, SEO, advertising and AI-powered marketing.",
-    images: ["/images/og-image.jpg"],
-  },
+  // Each page sets its own title, address and share card through pageMeta() in lib/seo.
+  openGraph: { siteName: "MarkTale", locale: "en_IN", type: "website", images: ["/images/og-image.jpg"] },
 
   verification: {
-    google: "APNS6nHozhiQP3ShefFpxbHPSuvD0Nt-YMr-k2Wu9VE",
+    // One per Search Console owner. Removing a tag removes that owner's access.
+    google: ["APNS6nHozhiQP3ShefFpxbHPSuvD0Nt-YMr-k2Wu9VE", "D2rC9x_OndZUNoi_734281mxXpOVB4wAXyqMbDA4r7s"],
   },
 };
 

@@ -117,7 +117,7 @@ export default function HeroSection() {
             </span>
           </h1>
           <p className="t-lead mt-8 max-w-[44ch] md:mt-10">
-            MarkTale is a full-service agency in New Delhi and Dubai. We build the brand, the website and the
+            MarkTale is a digital marketing agency in New Delhi and Dubai. We build the brand, the website and the
             campaigns, then stay until the numbers move.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">

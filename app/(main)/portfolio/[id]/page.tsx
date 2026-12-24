@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { projects } from '@/lib/projects';
+import { services } from '@/lib/servicesData';
+import { JsonLd, absoluteUrl, breadcrumbs, clip, organizationRef, pageMeta } from '@/lib/seo';
 import { ButtonLink } from '@/components/ui/Button';
 import CountUp from '@/components/ui/CountUp';
 import SplitText from '@/components/ui/SplitText';
@@ -18,7 +20,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const project = projects.find((p) => p.id === id);
-  return project ? { title: `${project.title}`, description: project.tagline } : { title: 'Project not found' };
+  if (!project) return { title: 'Project not found' };
+  return pageMeta({
+    title: `${project.title} case study: ${project.result}`,
+    description: clip(`${project.tagline.replace(/\.$/, '')}. How MarkTale helped this ${project.category} brand in ${project.location} with ${project.services.slice(0, 3).join(', ')}.`),
+    path: `/portfolio/${id}`,
+    image: project.heroImage ?? project.image,
+    type: 'article',
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -33,6 +42,7 @@ export default async function ProjectPage({ params }: Props) {
     { title: 'The problem', text: project.challenge },
     { title: 'What we did', text: project.solution },
   ];
+  const related = services.filter((service) => service.caseStudies.includes(project.id));
   const facts = [
     { label: 'Industry', value: project.category },
     { label: 'Location', value: project.location },
@@ -42,6 +52,25 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article className="bg-white">
+      <JsonLd
+        data={[
+          {
+            '@type': 'CreativeWork',
+            name: `${project.title} case study`,
+            headline: project.tagline,
+            description: project.overview,
+            url: absoluteUrl(`/portfolio/${project.id}`),
+            image: absoluteUrl(project.heroImage ?? project.image),
+            creator: organizationRef,
+            about: { '@type': 'Organization', name: project.client ?? project.title, ...(project.website && { url: project.website }) },
+            keywords: project.services.join(', '),
+          },
+          breadcrumbs([
+            ['Work', '/portfolio'],
+            [project.title, `/portfolio/${project.id}`],
+          ]),
+        ]}
+      />
       <header className="wrap pb-14 pt-12 md:pt-16">
         <Link href="/portfolio" className="inline-flex items-center gap-2 font-semibold hover:underline">
           <ArrowLeft size={18} aria-hidden="true" /> All work
@@ -54,7 +83,7 @@ export default async function ProjectPage({ params }: Props) {
         <ScrollMedia className="aspect-[4/3] md:aspect-video">
           <Image
             src={project.heroImage ?? project.image}
-            alt={project.title}
+            alt={`${project.title}, ${project.category} project by MarkTale`}
             fill
             priority
             sizes="(max-width: 1360px) 100vw, 1360px"
@@ -90,6 +119,20 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
             {project.technologies && project.technologies.length > 0 && (
               <p className="mt-6 text-muted">Built with {project.technologies.join(', ')}.</p>
+            )}
+            {related.length > 0 && (
+              <p className="mt-6 text-muted">
+                Need something similar? See{' '}
+                {related.map((service, i) => (
+                  <span key={service.slug}>
+                    {i > 0 && (i === related.length - 1 ? ' and ' : ', ')}
+                    <Link href={`/services/${service.slug}`} className="font-semibold text-ink underline underline-offset-4">
+                      {service.title}
+                    </Link>
+                  </span>
+                ))}
+                .
+              </p>
             )}
             {project.website && (
               <a

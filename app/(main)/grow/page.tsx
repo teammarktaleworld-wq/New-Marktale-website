@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ArrowDown } from 'lucide-react';
+import { trackLead } from '@/lib/analytics';
 import PageHero from '@/components/ui/PageHero';
 import Steps from '@/components/ui/Steps';
 import TeamCTA from '@/components/TeamCTA';
@@ -50,6 +51,7 @@ function GuideForm() {
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.error);
+      trackLead('growth-guide');
       setStatus('success');
       const link = document.createElement('a');
       link.href = `/guides/${GUIDE_FILE}`;
@@ -101,7 +103,7 @@ export default function GrowPage() {
     <>
       <PageHero
         title="You build the product. We build the user base."
-        description="From seed to Series B, one marketing and tech partner that lowers acquisition cost and grows revenue."
+        description="Growth marketing for startups from seed to Series B, by one marketing and tech partner that lowers acquisition cost and grows revenue."
       >
         <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
           <ButtonLink href="/contact">Book a free call</ButtonLink>

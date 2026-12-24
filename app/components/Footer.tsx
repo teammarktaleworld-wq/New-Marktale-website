@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
 import { services } from '@/lib/servicesData';
 import { contact } from '@/lib/contact';
+import { track } from '@/lib/analytics';
 import Logo from './Logo';
 import PatternBand from './ui/PatternBand';
 
@@ -22,6 +23,7 @@ const companyLinks = [
   { name: 'Startups', href: '/startup-growth' },
   { name: 'Careers', href: '/careers' },
   { name: 'Blog', href: '/blog' },
+  { name: 'Dubai office', href: '/digital-marketing-agency-dubai' },
   { name: 'Contact', href: '/contact' },
 ];
 
@@ -41,6 +43,7 @@ export default function Footer() {
         body: JSON.stringify({ email }),
       });
       if (!res.ok) throw new Error('Subscribe failed');
+      track('newsletter_signup', { location: 'footer' });
       setStatus('done');
       setEmail('');
     } catch {

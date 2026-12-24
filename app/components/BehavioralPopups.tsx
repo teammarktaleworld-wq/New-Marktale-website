@@ -10,6 +10,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowRight, X } from 'lucide-react';
+import { track } from '@/lib/analytics';
 import { Button } from './ui/Button';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -94,6 +95,7 @@ function EmailPopup({ onClose }: { onClose: () => void }) {
         body: JSON.stringify({ email }),
       });
       if (!res.ok) throw new Error(`Subscribe failed: ${res.status}`);
+      track('newsletter_signup', { location: 'popup' });
       localStorage.setItem('mt_email_subscribed', '1');
       setStatus('success');
     } catch (err) {

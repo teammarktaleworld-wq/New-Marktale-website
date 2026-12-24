@@ -10,6 +10,7 @@ import Circle from '@/components/ui/Circle';
 import Faq from '@/components/ui/Faq';
 import { Button, ButtonLink } from '@/components/ui/Button';
 import SplitText from '@/components/ui/SplitText';
+import { track, trackLead } from '@/lib/analytics';
 
 /** Campaign page: it has its own phone number and lead tracking, separate from the main site. */
 const PHONE = '+91 85276 64228';
@@ -76,13 +77,14 @@ const fields = [
   { name: 'email', label: 'Email (optional)', type: 'email', autoComplete: 'email', required: false },
 ];
 
-function trackEvent(eventName: string, data: Record<string, unknown> = {}) {
+function trackEvent(eventName: string, data: Record<string, string | number> = {}) {
   const w = window as Window & {
     fbq?: (...args: unknown[]) => void;
-    dataLayer?: Record<string, unknown>[];
   };
   w.fbq?.('track', eventName, data);
-  w.dataLayer?.push({ event: eventName, ...data });
+  // Calls and WhatsApp chats are already counted for the whole site in GoogleAnalytics.
+  if (eventName === 'Lead') trackLead('landing-page', data);
+  else if (!/^(Call|WhatsApp)_/.test(eventName)) track(eventName.toLowerCase(), data);
 }
 
 const whatsappUrl = (message: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

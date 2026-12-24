@@ -6,7 +6,7 @@ export default function VisualJourneyHero() {
     <>
       <PageHero
         title="The work, and what it did"
-        description="Restaurants, ride-hailing, groceries, jewellery, education. Open any of them for the brief, what we made and the result."
+        description="Marketing, SEO, app and branding case studies from restaurants, ride-hailing, groceries, jewellery and education. Open any of them for the brief, what we made and the result."
       />
       <section className="bg-white">
         <div className="wrap pt-16 md:pt-24">

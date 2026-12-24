@@ -3,6 +3,7 @@
 import React, { useId, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import PageHero from '../ui/PageHero';
+import { track } from '@/lib/analytics';
 import { Button } from '../ui/Button';
 import SplitText from '@/components/ui/SplitText';
 
@@ -73,6 +74,7 @@ export default function CareersContent() {
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.error || 'Something went wrong. Please try again.');
+      track('job_application', { role });
       setStatus('success');
       setForm(EMPTY);
     } catch (err) {

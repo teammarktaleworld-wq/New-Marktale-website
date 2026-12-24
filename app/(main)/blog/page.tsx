@@ -1,215 +1,45 @@
-'use client';
-
-import { useCallback, useEffect, useState } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import BlogIndex from '@/components/blog/BlogIndex';
+import { getPublishedBlogs } from '@/lib/blogs';
+import { pageMeta } from '@/lib/seo';
 
-const CATEGORIES = [
-  'All',
-  'Leadership',
-  'Career Growth',
-  'Productivity',
-  'Mindset',
-  'Technology',
-  'Business',
-  'Wellness',
-  'Finance',
-];
+export const revalidate = 3600;
 
-const LIMIT = 9;
+export const metadata: Metadata = pageMeta({
+  title: 'Digital Marketing Blog: SEO, Websites & Ads',
+  description:
+    'Simple guides for business owners on SEO, websites, Google Ads, Meta Ads, social media and branding, written by the MarkTale team in New Delhi.',
+  path: '/blog',
+});
 
-type Blog = {
-  id: string;
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  author: string;
-  readTime: string;
-  image: string;
-};
+const PER_PAGE = 9;
 
-/** Falls back to a brand colour tile with the title's first letter when there is no picture. */
-function Cover({ blog, className }: { blog: Blog; className: string }) {
-  const [failed, setFailed] = useState(false);
-  return (
-    <div className={cn('media grid place-items-center bg-sun', className)}>
-      {blog.image && !failed ? (
-        // eslint-disable-next-line @next/next/no-img-element -- covers come from arbitrary hosts
-        <img src={blog.image} alt="" onError={() => setFailed(true)} className="absolute inset-0 size-full object-cover" />
-      ) : (
-        <span aria-hidden="true" className="t-mega">
-          {blog.title.charAt(0)}
-        </span>
-      )}
-    </div>
-  );
-}
-
-const byline = (blog: Blog) => [blog.category, blog.author, blog.readTime].filter(Boolean).join(', ');
-
-export default function BlogsPage() {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const [search, setSearch] = useState('');
-  const [category, setCategory] = useState('All');
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-
-  const fetchBlogs = useCallback(async () => {
-    setLoading(true);
-    setFailed(false);
-    try {
-      const qs = new URLSearchParams({ status: 'Published', limit: String(LIMIT), page: String(page) });
-      if (category !== 'All') qs.set('category', category);
-      const res = await fetch(`/api/blogs?${qs}`);
-      if (!res.ok) throw new Error(`Blog list failed: ${res.status}`);
-      const data = await res.json();
-      setBlogs(data.blogs || []);
-      setTotalPages(data.totalPages || 1);
-    } catch (err) {
-      console.error(err);
-      setFailed(true);
-    } finally {
-      setLoading(false);
-    }
-  }, [category, page]);
-
-  useEffect(() => {
-    void fetchBlogs();
-  }, [fetchBlogs]);
-
-  const term = search.trim().toLowerCase();
-  const visible = term
-    ? blogs.filter((b) => b.title.toLowerCase().includes(term) || (b.excerpt ?? '').toLowerCase().includes(term))
-    : blogs;
-  const lead = !term && page === 1 ? visible[0] : undefined;
-  const rest = lead ? visible.slice(1) : visible;
-
-  const choose = (name: string) => {
-    setCategory(name);
-    setPage(1);
-  };
+export default async function BlogPage() {
+  const posts = await getPublishedBlogs();
+  const initial = posts
+    .slice(0, PER_PAGE)
+    .map(({ id, slug, title, excerpt, category, author, readTime, image }) => ({ id, slug, title, excerpt, category, author, readTime, image }));
 
   return (
-    <div className="bg-white">
-      <header className="wrap pt-16 md:pt-24">
-        <h1 className="t-mega">Blog</h1>
-        <p className="t-lead mt-6 max-w-[44ch] text-muted">Leadership, growth and the future of work, from people doing the work.</p>
-        <div className="mt-12 flex flex-col gap-6 border-b-2 border-ink pb-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="-mx-5 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label="Filter by topic">
-            {CATEGORIES.map((name) => (
-              <button
-                key={name}
-                aria-pressed={category === name}
-                onClick={() => choose(name)}
-                className={cn(
-                  'flex-none cursor-pointer rounded-full border-2 px-4 py-2 font-medium transition-colors',
-                  category === name ? 'border-ink bg-sun' : 'border-line hover:border-ink'
-                )}
-              >
-                {name}
-              </button>
-            ))}
-          </div>
-          <label className="relative block flex-none lg:w-64">
-            <span className="sr-only">Search this page of articles</span>
-            <Search size={18} className="absolute left-0 top-1/2 -translate-y-1/2" aria-hidden="true" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search"
-              className="field !py-2 !pl-8"
-            />
-          </label>
-        </div>
-      </header>
-
-      <div className="wrap pb-28 pt-14" aria-busy={loading}>
-        {loading ? (
-          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading articles">
-            {Array.from({ length: 6 }, (_, i) => (
-              <div key={i}>
-                <div className="aspect-[3/2] rounded-[6px] skeleton" />
-                <div className="mt-5 h-6 w-4/5 rounded skeleton" />
-                <div className="mt-3 h-4 w-2/5 rounded skeleton" />
-              </div>
-            ))}
-          </div>
-        ) : failed ? (
-          <div className="py-16">
-            <p className="t-title">The articles did not load</p>
-            <button onClick={() => void fetchBlogs()} className="tlink mt-6 cursor-pointer">
-              Try again
-            </button>
-          </div>
-        ) : visible.length === 0 ? (
-          <div className="py-16">
-            <p className="t-title">{term ? `Nothing matches “${search}”` : 'Nothing here yet'}</p>
-            <button
-              onClick={() => {
-                setSearch('');
-                choose('All');
-              }}
-              className="tlink mt-6 cursor-pointer"
-            >
-              Show all articles
-            </button>
-          </div>
-        ) : (
-          <>
-            {lead && (
-              <Link href={`/blog/${lead.slug}`} className="group mb-20 grid items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-                <Cover blog={lead} className="aspect-[3/2]" />
-                <div>
-                  <h2 className="t-title underline decoration-transparent decoration-4 underline-offset-8 transition-colors group-hover:decoration-sun">
-                    {lead.title}
-                  </h2>
-                  {lead.excerpt && <p className="t-lead mt-5 line-clamp-3 text-muted">{lead.excerpt}</p>}
-                  <p className="mt-6 font-medium">{byline(lead)}</p>
-                </div>
-              </Link>
-            )}
-            <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-              {rest.map((blog) => (
-                <li key={blog.id}>
-                  <Link href={`/blog/${blog.slug}`} className="group block">
-                    <Cover blog={blog} className="aspect-[3/2]" />
-                    <h2 className="t-sub mt-5 underline decoration-transparent decoration-[3px] underline-offset-[6px] transition-colors group-hover:decoration-sun">
-                      {blog.title}
-                    </h2>
-                    <p className="mt-3 text-muted">{byline(blog)}</p>
+    <>
+      <BlogIndex initial={initial} initialPages={Math.ceil(posts.length / PER_PAGE) || 1} />
+      {posts.length > PER_PAGE && (
+        <section className="border-t border-line bg-white">
+          <div className="wrap band">
+            <h2 className="t-title">Every article</h2>
+            <ul className="mt-10 gap-x-12 md:columns-2">
+              {posts.map((post) => (
+                <li key={post.id} className="break-inside-avoid border-b border-line">
+                  <Link href={`/blog/${post.slug}`} className="block py-3.5 font-medium hover:underline">
+                    {post.title}
                   </Link>
                 </li>
               ))}
             </ul>
-            {totalPages > 1 && !term && (
-              <nav aria-label="Pages" className="mt-20 flex items-center justify-between border-t-2 border-ink pt-6">
-                <button
-                  onClick={() => setPage(page - 1)}
-                  disabled={page <= 1}
-                  className="t-sub inline-flex cursor-pointer items-center gap-2 disabled:cursor-default disabled:opacity-30"
-                >
-                  <ArrowLeft size={20} aria-hidden="true" /> Newer
-                </button>
-                <span className="text-muted">
-                  Page {page} of {totalPages}
-                </span>
-                <button
-                  onClick={() => setPage(page + 1)}
-                  disabled={page >= totalPages}
-                  className="t-sub inline-flex cursor-pointer items-center gap-2 disabled:cursor-default disabled:opacity-30"
-                >
-                  Older <ArrowRight size={20} aria-hidden="true" />
-                </button>
-              </nav>
-            )}
-          </>
-        )}
-      </div>
-    </div>
+          </div>
+        </section>
+      )}
+    </>
   );
 }

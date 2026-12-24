@@ -5,6 +5,8 @@ import ServiceHero from '@/components/services/detail/ServiceHero';
 import ServiceContent from '@/components/services/detail/ServiceContent';
 import TeamCTA from '@/components/TeamCTA';
 import ServiceFAQ from '@/components/services/detail/ServiceFAQ';
+import ServiceProof from '@/components/services/detail/ServiceProof';
+import { JsonLd, breadcrumbs, organizationRef, pageMeta, absoluteUrl } from '@/lib/seo';
 
 interface ServicePageProps {
     params: Promise<{
@@ -29,10 +31,11 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
         };
     }
 
-    return {
-        title: `${service.title}`,
+    return pageMeta({
+        title: service.seoTitle,
         description: service.metaDescription,
-    };
+        path: `/services/${slug}`,
+    });
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {
@@ -45,12 +48,30 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
     return (
         <>
+            <JsonLd
+                data={[
+                    {
+                        '@type': 'Service',
+                        name: service.title,
+                        serviceType: service.title,
+                        description: service.summary,
+                        url: absoluteUrl(`/services/${slug}`),
+                        provider: organizationRef,
+                        areaServed: ['Delhi NCR', 'India', 'Dubai', 'United Arab Emirates'],
+                    },
+                    breadcrumbs([
+                        ['Services', '/services'],
+                        [service.title, `/services/${slug}`],
+                    ]),
+                ]}
+            />
             <ServiceHero
-                title={service.title}
+                title={service.h1}
                 tagline={service.tagline}
                 description={service.heroDescription}
                 image={service.image}
             />
+            <ServiceProof service={service} />
             <ServiceContent sections={service.sections} />
             <ServiceFAQ faqs={service.faqs} />
             <TeamCTA />

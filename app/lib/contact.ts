@@ -20,7 +20,7 @@ export const contact = {
     },
     {
       country: 'UAE',
-      address: 'Discovery Garden, Dubai',
+      address: 'Discovery Gardens, Dubai',
       phone: '+971-582426107',
       phoneHref: 'tel:+971582426107',
       map: 'https://maps.google.com/?q=Discovery+Gardens+Dubai',

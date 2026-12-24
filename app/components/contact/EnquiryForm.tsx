@@ -3,6 +3,7 @@
 import React, { useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { contact } from '@/lib/contact';
+import { trackLead } from '@/lib/analytics';
 import { Button } from '../ui/Button';
 
 const SERVICE_OPTIONS = [
@@ -68,6 +69,7 @@ export default function EnquiryForm({ endpoint = '/api/contact', source }: Enqui
       });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.error || 'Something went wrong. Please try again.');
+      trackLead(source ?? 'contact-form', { services });
       setSubmittedEmail(formData.email);
       setFormData(EMPTY);
       setSelected([]);

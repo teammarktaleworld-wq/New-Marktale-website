@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { ArrowDown, Check, X } from "lucide-react";
 import PageHero from "@/components/ui/PageHero";
 import Steps from "@/components/ui/Steps";
@@ -11,10 +12,12 @@ import { projects } from "@/lib/projects";
 import Reveal from '@/components/ui/Reveal';
 import SplitText from '@/components/ui/SplitText';
 
-export const metadata: Metadata = {
-  title: "Startup growth program",
-  description: "Branding, website, content, SEO, ads and growth systems for startups, from one partner.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Marketing Agency for Startups in India",
+  description:
+    "MarkTale is a marketing agency for startups in India. Branding, website, content, SEO, ads and growth systems from one partner. Book a free call.",
+  path: "/startup-growth",
+});
 
 const PROBLEMS = [
  { title: "No Professional Website", desc: "First impressions matter. Without a solid web presence, you lose credibility before the conversation even starts." },
