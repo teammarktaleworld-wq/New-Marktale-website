@@ -1,68 +1,62 @@
-'use client';
+import { cn } from '@/lib/utils';
+import type { ServiceSection } from '@/lib/servicesData';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Check, ArrowRight } from 'lucide-react';
-import { ServiceSection } from '@/lib/servicesData';
+/** "Discovery: we define goals" becomes a bold lead and its explanation. */
+const splitLead = (item: string) => {
+  const at = item.indexOf(': ');
+  return at > 0 && at < 60 ? { lead: item.slice(0, at), rest: item.slice(at + 2) } : { lead: null, rest: item };
+};
 
-interface ServiceContentProps {
-    sections: ServiceSection[];
+function SectionList({ list, type }: Pick<ServiceSection, 'list' | 'type'>) {
+  if (!list?.length) return null;
+  const ordered = type === 'process';
+  const Tag = ordered ? 'ol' : 'ul';
+  return (
+    <Tag className={cn('mt-10', type === 'grid' && 'grid gap-x-10 sm:grid-cols-2')}>
+      {list.map((item, i) => {
+        const { lead, rest } = splitLead(item);
+        return (
+          <li key={item} className="flex gap-6 border-t border-current/20 py-5">
+            {ordered && (
+              <span aria-hidden="true" className="w-8 flex-none font-heading text-[2.25rem] font-bold leading-none text-sky">
+                {i + 1}
+              </span>
+            )}
+            <div>
+              {lead && <h3 className="t-sub mb-2">{lead}</h3>}
+              <p className={cn('text-[1.0625rem] leading-relaxed', lead ? 'text-muted' : 'font-medium')}>{rest}</p>
+            </div>
+          </li>
+        );
+      })}
+    </Tag>
+  );
 }
 
-export default function ServiceContent({ sections }: ServiceContentProps) {
-    return (
-        <div className="bg-white">
-            {sections.map((section, idx) => {
-                // Alternating Layouts or Specific Styles based on 'type'
-                const isHighlight = section.type === 'highlight';
-                const isDark = isHighlight; // Highlight sections get dark bg
-
-                return (
-                    <section
-                        key={idx}
-                        className={`py-20 px-6 ${isDark ? 'bg-neutral-900 text-white' : 'bg-white text-kestone-black'} ${section.type === 'process' ? 'bg-neutral-50' : ''}`}
-                    >
-                        <div className="container mx-auto max-w-7xl">
-                            <motion.div
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6 }}
-                                className="max-w-4xl mx-auto"
-                            >
-                                {section.subtitle && (
-                                    <span className={`block mb-4 text-sm font-bold uppercase tracking-widest ${isDark ? 'text-kestone-red' : 'text-kestone-red'}`}>
-                                        {section.subtitle}
-                                    </span>
-                                )}
-
-                                {section.title && (
-                                    <h2 className={`text-3xl md:text-4xl font-heading font-bold mb-8 ${isDark ? 'text-white' : 'text-kestone-black'}`}>
-                                        {section.title}
-                                    </h2>
-                                )}
-
-                                <div className={`text-lg leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-600'} font-body space-y-6`}>
-                                    <p>{section.content}</p>
-                                </div>
-
-                                {section.list && section.list.length > 0 && (
-                                    <div className={`mt-10 ${section.type === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-6' : 'space-y-4'}`}>
-                                        {section.list.map((item, listIdx) => (
-                                            <div key={listIdx} className="flex items-start">
-                                                <div className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center mt-1 mr-4 ${isDark ? 'bg-kestone-red text-white' : 'bg-kestone-red/10 text-kestone-red'}`}>
-                                                    <Check size={14} strokeWidth={3} />
-                                                </div>
-                                                <p className={`${isDark ? 'text-gray-200' : 'text-gray-700'} font-medium`}>{item}</p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-                            </motion.div>
-                        </div>
-                    </section>
-                );
-            })}
-        </div>
-    );
+export default function ServiceContent({ sections }: { sections: ServiceSection[] }) {
+  return (
+    <div className="border-t border-line bg-white">
+      {sections.map((section, i) => {
+        const highlight = section.type === 'highlight';
+        return (
+          <section key={section.title ?? i} className={cn(highlight ? 'bg-deep text-white' : 'bg-white')}>
+            <div className="wrap grid gap-8 py-16 md:py-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+              <div>
+                {section.title && (
+                  <h2 className="t-title lg:sticky lg:top-[calc(var(--nav-h)+40px)] lg:text-[clamp(2rem,3.2vw,3rem)]">
+                    {section.title}
+                  </h2>
+                )}
+              </div>
+              <div>
+                {section.subtitle && <p className="t-sub mb-4">{section.subtitle}</p>}
+                <p className={cn('t-lead max-w-[62ch]', highlight ? 'text-white' : 'text-ink-soft')}>{section.content}</p>
+                <SectionList list={section.list} type={section.type} />
+              </div>
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
 }

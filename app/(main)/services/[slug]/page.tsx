@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { getAllServiceSlugs, getServiceBySlug } from '@/lib/servicesData';
 import ServiceHero from '@/components/services/detail/ServiceHero';
 import ServiceContent from '@/components/services/detail/ServiceContent';
-import ServiceCTA from '@/components/services/detail/ServiceCTA';
+import TeamCTA from '@/components/TeamCTA';
 import ServiceFAQ from '@/components/services/detail/ServiceFAQ';
 
 interface ServicePageProps {
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     }
 
     return {
-        title: `${service.title} | MarkTale`,
+        title: `${service.title}`,
         description: service.metaDescription,
     };
 }
@@ -43,24 +43,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
         notFound();
     }
 
-    const Icon = service.icon;
-
     return (
-        <main className="min-h-screen bg-white">
+        <>
             <ServiceHero
                 title={service.title}
                 tagline={service.tagline}
                 description={service.heroDescription}
-                iconSmall={<Icon size={18} className="text-kestone-red" />}
-                iconLarge={<Icon size={120} className="absolute text-white/10" />}
                 image={service.image}
             />
-
             <ServiceContent sections={service.sections} />
-
-            <ServiceCTA />
-
             <ServiceFAQ faqs={service.faqs} />
-        </main>
+            <TeamCTA />
+        </>
     );
 }

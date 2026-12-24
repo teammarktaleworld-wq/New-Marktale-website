@@ -422,7 +422,7 @@ export const projects: Project[] = [
       "Despite a strong curriculum, MentorLeap had near-zero organic visibility. The website lacked a clear value proposition, conversion paths were broken, and the brand had no authority in a crowded EdTech space. Paid CAC was unsustainably high.",
 
     solution:
-      "MarkTale rebuilt the brand narrative from scratch — repositioning MentorLeap as the fastest path from competent to confident. We redesigned the website with clear conversion funnels, built an SEO content engine around high-intent queries, and launched a cohort marketing system that turned alumni into referral machines.",
+      "MarkTale rebuilt the brand narrative from scratch, repositioning MentorLeap as the fastest path from competent to confident. We redesigned the website with clear conversion funnels, built an SEO content engine around high-intent queries, and launched a cohort marketing system that turned alumni into referral machines.",
 
     outcome:
       "Within 18 months MentorLeap crossed 10,000 active professionals, reduced paid CAC by 60%, and achieved a 4.8★ average rating across platforms.",
@@ -448,9 +448,9 @@ export const projects: Project[] = [
     title: "Delhi059",
     category: "Restaurant",
     location: "Canada",
-    tagline: "Canada's culinary icon — built without a rupee in ad spend",
+    tagline: "Canada's culinary icon, built without a rupee in ad spend",
     description:
-      "From zero to Canada's culinary icon with 650+ Google reviews — all without spending a rupee on performance marketing.",
+      "From zero to Canada's culinary icon with 650+ Google reviews, all without spending a rupee on performance marketing.",
     image: "/delhi059-logo.jpg",
     tags: ["Hospitality", "Featured"],
     result: "650+ Reviews",
@@ -467,10 +467,10 @@ export const projects: Project[] = [
       "New restaurant in a saturated market with zero online footprint. The owner had no marketing budget for paid ads and needed organic traction fast. Competing restaurants had years of Google reviews and social proof.",
 
     solution:
-      "MarkTale engineered a hyper-local organic launch — Google Business optimisation, UGC-first Instagram strategy, community seeding with local Indian associations, and a structured review generation flow baked into the dining experience itself.",
+      "MarkTale engineered a hyper-local organic launch, Google Business optimisation, UGC-first Instagram strategy, community seeding with local Indian associations, and a structured review generation flow baked into the dining experience itself.",
 
     outcome:
-      "Delhi059 crossed 650 Google reviews with a 4.7★ average, ranked #1 on Google Maps for 'Indian restaurant' in their city, and consistently operates at full capacity on weekends — all with zero ad spend.",
+      "Delhi059 crossed 650 Google reviews with a 4.7★ average, ranked #1 on Google Maps for 'Indian restaurant' in their city, and consistently operates at full capacity on weekends, all with zero ad spend.",
 
     stats: [
       { value: "650+", label: "Google Reviews" },
@@ -487,7 +487,7 @@ export const projects: Project[] = [
     technologies: ["Google Business Profile", "Instagram", "Canva Pro"],
     testimonial: {
       quote:
-        "MarkTale didn't just market our restaurant — they made us the go-to place for the entire Indian community in our city.",
+        "MarkTale didn't just market our restaurant, they made us the go-to place for the entire Indian community in our city.",
       author: "Owner",
       role: "Delhi059, Canada",
     },
@@ -511,10 +511,10 @@ export const projects: Project[] = [
     client: "Local Ride Inc.",
 
     overview:
-      "Local Ride is a Canadian rideshare challenger positioning itself as the driver-first alternative to Uber and Lyft — with zero commission, meaning drivers keep 100% of every fare.",
+      "Local Ride is a Canadian rideshare challenger positioning itself as the driver-first alternative to Uber and Lyft, with zero commission, meaning drivers keep 100% of every fare.",
 
     challenge:
-      "Building a two-sided marketplace from scratch in a market dominated by global giants. The app needed to attract drivers before it had riders, and riders before it had enough drivers — the classic cold-start problem, compounded by limited launch capital.",
+      "Building a two-sided marketplace from scratch in a market dominated by global giants. The app needed to attract drivers before it had riders, and riders before it had enough drivers, the classic cold-start problem, compounded by limited launch capital.",
 
     solution:
       "MarkTale led product strategy, brand identity, and go-to-market. We designed and shipped native iOS and Android apps, built a driver acquisition funnel targeting ride-share drivers already active on competitor platforms, and launched a hyperlocal city-by-city rider campaign.",
@@ -551,7 +551,7 @@ export const projects: Project[] = [
     location: "Canada / USA",
     tagline: "50,000+ orders. Built from scratch.",
     description:
-      "Building a thriving food e-commerce platform across North America — from brand identity to fulfilment strategy.",
+      "Building a thriving food e-commerce platform across North America, from brand identity to fulfilment strategy.",
     image: "/Feature_logos/bgfoods.jpeg",
     tags: ["E-commerce", "Featured"],
     result: "50k+ Orders",
@@ -565,7 +565,7 @@ export const projects: Project[] = [
       "BG Foods is a specialty South Asian food brand selling packaged goods, spices, and ready-to-cook products across Canada and the United States through direct-to-consumer e-commerce and retail partnerships.",
 
     challenge:
-      "Zero brand equity in a grocery category dominated by established names. The founder needed to go from a home-kitchen idea to a multi-country operation — with no digital infrastructure, no supply chain, and no audience.",
+      "Zero brand equity in a grocery category dominated by established names. The founder needed to go from a home-kitchen idea to a multi-country operation, with no digital infrastructure, no supply chain, and no audience.",
 
     solution:
       "MarkTale built everything: brand identity, Shopify store, product photography, Amazon and Flipkart listings, a DTC email growth engine, and a social proof strategy using food influencers in the South Asian diaspora. Supply chain and fulfilment consulting was layered in as the operation scaled.",
@@ -606,7 +606,7 @@ export const projects: Project[] = [
     client: "Dee Cee Accessories",
 
     overview:
-      "Dee Cee Accessories is a jewellery brand based in India selling fashion accessories for women — primarily earrings, necklaces, and bangles — through online marketplaces.",
+      "Dee Cee Accessories is a jewellery brand based in India selling fashion accessories for women, primarily earrings, necklaces, and bangles, through online marketplaces.",
 
     challenge:
       "The brand was entirely offline and invisible online. Product listings were non-existent. The founder had quality products but no photography, no SEO strategy, and no idea how to navigate marketplace algorithms.",
@@ -650,7 +650,7 @@ export const projects: Project[] = [
     client: "CabTale",
 
     overview:
-      "CabTale is an Indian ride-booking platform targeting tier-2 and tier-3 cities underserved by Ola and Uber — markets with high demand and low smartphone penetration where a lighter app experience wins.",
+      "CabTale is an Indian ride-booking platform targeting tier-2 and tier-3 cities underserved by Ola and Uber, markets with high demand and low smartphone penetration where a lighter app experience wins.",
 
     challenge:
       "Competing in a market where the incumbents had already captured top-tier cities. CabTale needed a differentiated product that could work on low-end Android devices with poor connectivity, and a go-to-market strategy targeting cities the big players ignored.",
@@ -695,7 +695,7 @@ export const projects: Project[] = [
     client: "Last Mile Care Foundation",
 
     overview:
-      "Last Mile Care is an Indian NGO providing healthcare access, hygiene kits, and nutritional support to rural and underserved urban communities — reaching populations where government and private infrastructure doesn't reach.",
+      "Last Mile Care is an Indian NGO providing healthcare access, hygiene kits, and nutritional support to rural and underserved urban communities, reaching populations where government and private infrastructure doesn't reach.",
 
     challenge:
       "The organisation was doing vital work with almost no online presence. Donations were entirely offline and word-of-mouth. They had no website, no donation infrastructure, and no way to tell their story to potential corporate CSR partners.",

@@ -1,81 +1,23 @@
-'use client';
-
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import PageHero from '../ui/PageHero';
+import ScrollWords from '../ui/ScrollWords';
 
 export default function Manifesto() {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ['start start', 'end start'],
-    });
-
-    const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
-    const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
-    return (
-        <section
-            ref={containerRef}
-            className="relative h-screen w-full flex items-center justify-center bg-kestone-black text-white overflow-hidden px-6 pt-44"
-        >
-            {/* Background Grid - faint */}
-            <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#333 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
-
-            <motion.div
-                className="relative z-10 max-w-6xl mx-auto text-center"
-                style={{ y, opacity }}
-            >
-                <motion.h1
-                    className="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-heading font-black leading-tight tracking-tighter mb-8"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                >
-                    Mark<span className="text-kestone-red">Tale</span> – Turning Your Tale into Sales
-
-                </motion.h1>
-
-                <motion.div
-                    className="overflow-hidden"
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.4 }}
-                >
-                    <h2 className="text-2xl md:text-4xl lg:text-5xl font-heading font-bold text-gray-400">
-                        Helping Brands <span className="text-white">Grow</span>
-                    </h2>
-                </motion.div>
-
-                <motion.div
-                    className="mt-12 text-lg md:text-xl text-gray-500 max-w-4xl mx-auto font-body leading-relaxed space-y-6"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.8 }}
-                >
-                    <p>
-  MarkTale is a full-service digital marketing and branding agency dedicated
-  to helping startups, businesses, and growing brands achieve sustainable growth
-  through innovative marketing strategies, website development, SEO, performance
-  marketing, and creative branding solutions.
-</p>
-
-<p className="text-white font-medium">
-  What sets us apart is our commitment to delivering measurable results.
-  Our team combines creativity, strategy, and technology to build brands,
-  generate quality leads, and create digital experiences that drive long-term
-  business growth.
-</p>
-                </motion.div>
-
-                <motion.div
-                    className="mt-16"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 1.2 }}
-                >
-                    <div className="h-24 w-1 bg-kestone-red mx-auto animate-bounce"></div>
-                </motion.div>
-            </motion.div>
-        </section>
-    );
+  return (
+    <>
+      <PageHero tone="ink" title="We help brands grow up, and grow" />
+      <section className="bg-white">
+        <div className="wrap band grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+          <ScrollWords className="font-heading text-[clamp(1.625rem,2.9vw,2.75rem)] font-semibold leading-[1.15] tracking-[-0.025em]">
+            MarkTale is a full-service digital marketing and branding agency. We help startups, businesses and growing
+            brands with strategy, website development, SEO, performance marketing and creative branding.
+          </ScrollWords>
+          <p className="t-lead self-end text-muted">
+            What sets us apart is a commitment to results you can measure. Our team puts creativity, strategy and
+            technology together to build brands, bring in good leads and make digital experiences that keep a business
+            growing for years.
+          </p>
+        </div>
+      </section>
+    </>
+  );
 }

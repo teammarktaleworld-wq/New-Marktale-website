@@ -1,14 +1,24 @@
 'use client';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Share2, ZoomIn, ExternalLink } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Expand, X } from 'lucide-react';
+import FallbackImage from '../ui/FallbackImage';
+import { cn } from '@/lib/utils';
+import SplitText from '@/components/ui/SplitText';
 
-const posterCategories = ['All', 'Social Media', 'Print', 'Digital Ads', 'Branding', 'Events'];
+interface Poster {
+  id: number;
+  title: string;
+  brand: string;
+  category: string;
+  image: string;
+  description: string;
+  link?: string;
+}
 
-const posters = [
+const categories = ['All', 'Social Media', 'Print', 'Digital Ads', 'Branding', 'Events'];
+
+const posters: Poster[] = [
     {
         id: 1,
         title: 'Delhi059 Grand Opening',
@@ -32,9 +42,8 @@ const posters = [
         title: 'BG Foods Festive Special',
         brand: 'BG Foods',
         category: 'Social Media',
-        image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80',
-        description: 'Diwali campaign with 50K+ reach',
-        link: undefined
+        image: '/Feature_logos/bgfoods.jpeg',
+        description: 'Diwali campaign with 50K+ reach'
     },
     {
         id: 4,
@@ -42,8 +51,7 @@ const posters = [
         brand: 'Promac Advisory',
         category: 'Print',
         image: '/creatives/promaccreatives.png',
-        description: 'Premium real estate brochure design',
-        link: undefined
+        description: 'Premium real estate brochure design'
     },
     {
         id: 5,
@@ -59,7 +67,7 @@ const posters = [
         title: 'Dee Cee Jewelry Collection',
         brand: 'Dee Cee Accessories',
         category: 'Social Media',
-        image: 'https://www.instagram.com/p/DHIHRiZSdrU/media/?size=l',
+        image: '/Feature_logos/deecee.jpg',
         description: 'Product photography campaign',
         link: 'https://www.instagram.com/p/DHIHRiZSdrU/'
     },
@@ -69,8 +77,7 @@ const posters = [
         brand: 'Biryani Bar',
         category: 'Print',
         image: '/creatives/biryanibar.jpg',
-        description: 'Premium menu design and photography',
-        link: undefined
+        description: 'Premium menu design and photography'
     },
     {
         id: 8,
@@ -105,8 +112,7 @@ const posters = [
         brand: 'Writing Rodgers',
         category: 'Events',
         image: '/creatives/writingrodgerscreative.jpg',
-        description: 'Creative writing workshop promotion',
-        link: undefined
+        description: 'Creative writing workshop promotion'
     },
     {
         id: 12,
@@ -119,209 +125,105 @@ const posters = [
     }
 ];
 
+const FALLBACK = '/logos/MarkTale-logo-transparent-dark-text.png';
+
+function PosterPicture({ poster }: { poster: Poster }) {
+  const Icon = poster.link ? ArrowUpRight : Expand;
+  return (
+    <>
+      <span className="media block aspect-[4/5]">
+        <FallbackImage
+          src={poster.image}
+          fallback={FALLBACK}
+          alt={poster.title}
+          fill
+          sizes="(max-width: 640px) 50vw, 25vw"
+          className="object-cover"
+        />
+        <span className="absolute bottom-3 right-3 grid size-10 place-items-center rounded-full bg-sun">
+          <Icon size={18} aria-hidden="true" />
+        </span>
+      </span>
+      <span className="mt-3 block font-heading text-lg font-semibold leading-tight">{poster.title}</span>
+      <span className="mt-1 block text-[0.9375rem] text-muted">{poster.description}</span>
+    </>
+  );
+}
+
 export default function BestPostersGallery() {
-    const [selectedCategory, setSelectedCategory] = useState('All');
-    const [lightboxImage, setLightboxImage] = useState<typeof posters[0] | null>(null);
+  const [category, setCategory] = useState('All');
+  const [open, setOpen] = useState<Poster | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
 
-    const filteredPosters = selectedCategory === 'All'
-        ? posters
-        : posters.filter(poster => poster.category === selectedCategory);
+  useEffect(() => {
+    if (open) dialog.current?.showModal();
+  }, [open]);
 
-    return (
-        <section className="py-24 bg-white">
-            <div className="container mx-auto px-6 max-w-7xl">
-                {/* Section Header */}
-                <motion.div
-                    className="text-center mb-16"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                >
-                    <span className="inline-block px-6 py-2 bg-kestone-red/10 text-kestone-red font-bold text-sm uppercase tracking-widest rounded-full mb-4">
-                        Creative Excellence
-                    </span>
-                    <h2 className="text-4xl md:text-6xl font-heading font-bold text-kestone-black mb-6">
-                        Our Best Posters
-                    </h2>
-                    <p className="text-xl text-gray-600 max-w-3xl mx-auto font-body">
-                        A curated collection of our most impactful designs—each poster tells a story,
-                        drives engagement, and delivers results.
-                    </p>
-                </motion.div>
+  const visible = category === 'All' ? posters : posters.filter((poster) => poster.category === category);
 
-                {/* Category Filters */}
-                <motion.div
-                    className="flex flex-wrap justify-center gap-4 mb-12"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                >
-                    {posterCategories.map((category) => (
-                        <button
-                            key={category}
-                            onClick={() => setSelectedCategory(category)}
-                            className={`px-6 py-3 rounded-full font-heading font-bold text-sm uppercase tracking-wide transition-all duration-300 ${selectedCategory === category
-                                ? 'bg-kestone-red text-white shadow-lg scale-105'
-                                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                                }`}
-                        >
-                            {category}
-                        </button>
-                    ))}
-                </motion.div>
+  return (
+    <section className="bg-mist">
+      <div className="wrap band">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
+          <h2 className="t-title"><SplitText>Posters and posts</SplitText></h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter posters">
+            {categories.map((name) => (
+              <button
+                key={name}
+                aria-pressed={category === name}
+                onClick={() => setCategory(name)}
+                className={cn(
+                  'cursor-pointer rounded-full border-2 px-4 py-2 font-medium transition-colors',
+                  category === name ? 'border-ink bg-ink text-white' : 'border-line bg-white hover:border-ink'
+                )}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
 
-                {/* Posters Grid - Masonry Style */}
-                <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
-                    <AnimatePresence mode="popLayout">
-                        {filteredPosters.map((poster, idx) => (
-                            <motion.div
-                                key={poster.id}
-                                layout
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                exit={{ opacity: 0, scale: 0.9 }}
-                                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                                className="break-inside-avoid mb-6"
-                            >
-                                <div
-                                    className="group relative overflow-hidden rounded-xl bg-gray-100 cursor-pointer shadow-md hover:shadow-2xl transition-all duration-300"
-                                    onClick={() => {
-                                        if (poster.link) {
-                                            window.open(poster.link, '_blank', 'noopener,noreferrer');
-                                        } else {
-                                            setLightboxImage(poster);
-                                        }
-                                    }}
-                                >
-                                    <div className="relative aspect-[3/4]">
-                                        <Image
-                                            src={poster.image}
-                                            alt={poster.title}
-                                            fill
-                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
-                                        />
-                                    </div>
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+          {visible.map((poster) => (
+            <li key={poster.id}>
+              {poster.link ? (
+                <a href={poster.link} target="_blank" rel="noopener noreferrer" className="group block">
+                  <PosterPicture poster={poster} />
+                  <span className="sr-only">, opens on Instagram</span>
+                </a>
+              ) : (
+                <button onClick={() => setOpen(poster)} className="group block w-full cursor-pointer text-left">
+                  <PosterPicture poster={poster} />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-                                    {/* Overlay */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                        <div className="absolute inset-0 flex flex-col justify-end p-6">
-                                            <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                                <span className="inline-block px-3 py-1 bg-kestone-red text-white text-xs font-bold uppercase rounded-full mb-2">
-                                                    {poster.category}
-                                                </span>
-                                                <h3 className="text-white font-heading font-bold text-xl mb-2">
-                                                    {poster.title}
-                                                </h3>
-                                                <p className="text-gray-300 text-sm font-body mb-3">
-                                                    {poster.description}
-                                                </p>
-                                                <div className="flex items-center gap-2 text-white text-xs">
-                                                    {poster.link ? (
-                                                        <>
-                                                            <ExternalLink size={16} />
-                                                            <span>Click to view on Instagram</span>
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <ZoomIn size={16} />
-                                                            <span>Click to view full size</span>
-                                                        </>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Brand Badge */}
-                                    <div className="absolute top-4 left-4 px-3 py-1 bg-white/90 backdrop-blur-sm rounded-full">
-                                        <span className="text-kestone-black font-heading font-bold text-xs">
-                                            {poster.brand}
-                                        </span>
-                                    </div>
-
-                                    {/* Instagram Badge */}
-                                    {poster.link && (
-                                        <div className="absolute top-4 right-4 px-3 py-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full flex items-center gap-1">
-                                            <ExternalLink size={12} />
-                                            <span className="text-xs font-bold">Instagram</span>
-                                        </div>
-                                    )}
-                                </div>
-                            </motion.div>
-                        ))}
-                    </AnimatePresence>
-                </div>
-
-                {/* Lightbox Modal */}
-                <AnimatePresence>
-                    {lightboxImage && (
-                        <motion.div
-                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-sm p-4"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setLightboxImage(null)}
-                        >
-                            <motion.div
-                                className="relative max-w-5xl w-full"
-                                initial={{ scale: 0.8, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.8, opacity: 0 }}
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                {/* Close Button */}
-                                <button
-                                    onClick={() => setLightboxImage(null)}
-                                    className="absolute -top-12 right-0 p-2 text-white hover:text-kestone-red transition-colors"
-                                >
-                                    <X size={32} />
-                                </button>
-
-                                {/* Image */}
-                                <div className="relative aspect-[3/4] rounded-xl overflow-hidden">
-                                    <Image
-                                        src={lightboxImage.image}
-                                        alt={lightboxImage.title}
-                                        fill
-                                        className="object-contain"
-                                    />
-                                </div>
-
-                                {/* Info */}
-                                <div className="mt-6 text-center">
-                                    <h3 className="text-2xl font-heading font-bold text-white mb-2">
-                                        {lightboxImage.title}
-                                    </h3>
-                                    <p className="text-gray-400 font-body mb-4">
-                                        {lightboxImage.description}
-                                    </p>
-                                    <div className="flex justify-center gap-4">
-                                        {lightboxImage.link ? (
-                                            <Link href={lightboxImage.link} target="_blank" rel="noopener noreferrer">
-                                                <button className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-full hover:opacity-90 transition-opacity">
-                                                    <ExternalLink size={18} />
-                                                    View on Instagram
-                                                </button>
-                                            </Link>
-                                        ) : (
-                                            <>
-                                                <button className="flex items-center gap-2 px-6 py-3 bg-kestone-red text-white rounded-full hover:bg-kestone-red/90 transition-colors">
-                                                    <Download size={18} />
-                                                    Download
-                                                </button>
-                                                <button className="flex items-center gap-2 px-6 py-3 bg-white/10 text-white rounded-full hover:bg-white/20 transition-colors">
-                                                    <Share2 size={18} />
-                                                    Share
-                                                </button>
-                                            </>
-                                        )}
-                                    </div>
-                                </div>
-                            </motion.div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+      <dialog
+        ref={dialog}
+        aria-label={open?.title}
+        onClose={() => setOpen(null)}
+        onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
+        className="m-auto max-h-[92vh] w-[min(92vw,720px)] overflow-visible bg-transparent backdrop:bg-ink/90"
+      >
+        {open && (
+          <div className="relative">
+            <div className="relative h-[72vh]">
+              <FallbackImage src={open.image} fallback={FALLBACK} alt={open.title} fill sizes="720px" className="object-contain" />
             </div>
-        </section>
-    );
+            <p className="t-sub mt-4 text-center text-white">{open.title}</p>
+            <button
+              onClick={() => dialog.current?.close()}
+              aria-label="Close"
+              className="absolute right-0 top-0 grid size-11 cursor-pointer place-items-center rounded-full bg-sun text-ink"
+            >
+              <X size={20} />
+            </button>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
 }

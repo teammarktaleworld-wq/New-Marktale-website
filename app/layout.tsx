@@ -3,20 +3,18 @@
 
 
 import type { Metadata } from "next";
-import { Montserrat, Roboto } from "next/font/google";
+import { Gabarito, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-const roboto = Roboto({
-  variable: "--font-roboto",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
 });
 
 export const metadata: Metadata = {
@@ -106,10 +104,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning className={`${gabarito.variable} ${instrument.variable}`}>
       <body
-        className={`${montserrat.variable} ${roboto.variable} antialiased font-body overflow-x-hidden flex flex-col min-h-screen`}
+        className="antialiased font-body flex flex-col min-h-screen"
       >
+        {/* Runs before first paint: the intro plays once per browser session. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var d=document.documentElement,s=sessionStorage;d.dataset.intro=s.getItem('mt_intro')?'seen':'play';s.setItem('mt_intro','1')}catch(e){d.dataset.intro='seen'}",
+          }}
+        />
+        <noscript>
+          <style>{'.sfx{transform:none!important;clip-path:none!important;opacity:1!important}'}</style>
+        </noscript>
         <GoogleAnalytics />
         {children}
       </body>

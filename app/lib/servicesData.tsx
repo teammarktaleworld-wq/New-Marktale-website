@@ -52,7 +52,7 @@ export const services: ServiceData[] = [
         slug: 'android-ios-development',
         title: 'Android and iOS Development',
         icon: Smartphone,
-        image: '/images/services/mobile_app_dev.png',
+        image: '/images/services/ui_ux_design_1768164866638.png',
         tagline: 'Transforming Ideas into Powerful Mobile Experiences',
         heroDescription: 'In a mobile-first world, your business needs to be in your customers’ pockets. We design and develop high-performance Android and iOS applications that offer seamless user experiences, robust functionality, and scalable architecture.',
         metaDescription: 'Expert Android and iOS app development services. building native and cross-platform mobile solutions.',

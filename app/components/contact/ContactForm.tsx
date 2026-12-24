@@ -710,7 +710,7 @@ export default function ContactForm() {
               <div>
                 <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0.5">Visit Us</p>
                 <p className="text-sm font-semibold text-kestone-black leading-relaxed">
-                  Delhi- Dwarka, New Delhi - 110078
+                  Delhi- Chattarpur, New Delhi - 110074
                   <br />
                   UAE- Discovery Garden, Dubai            </p>
               </div>
@@ -744,7 +744,7 @@ export default function ContactForm() {
               height="100%"
               frameBorder={0}
               scrolling="no"
-              src="https://maps.google.com/maps?q=Plot%20no.%20141,%20Sec.%2014,%20Dwarka,%20New%20Delhi&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://maps.google.com/maps?q=Chattarpur,%20New%20Delhi%20110074&t=&z=15&ie=UTF8&iwloc=&output=embed"
               title="MarkTale Location"
             />
           </div>

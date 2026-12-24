@@ -1,9 +1,8 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { Check, Video, Search, FileText, Target, ShieldCheck, Palette, TrendingUp, BarChart } from 'lucide-react'; // Imports for icons used in ServicesGrid to ensure consistency if needed, though this file uses Check.
+import { cn } from '@/lib/utils';
+import Reveal from '../ui/Reveal';
+import ScrollMedia from '../ui/ScrollMedia';
+import SplitText from '@/components/ui/SplitText';
 
 const deepDives = [
     {
@@ -30,61 +29,37 @@ const deepDives = [
 ];
 
 export default function ServiceDeepDive() {
-    return (
-        <section className="py-24 bg-neutral-50">
-            <div className="container mx-auto px-6">
-                <div className="max-w-4xl mx-auto mb-16 text-center">
-                    <h2 className="text-4xl font-heading font-bold mb-6 text-kestone-black">Why Choose MarkTale?</h2>
-                    <p className="text-gray-600 leading-relaxed font-body">
-                        We go deeper than surface-level deliverables. We understand the business mechanics behind marketing and technology.
-                    </p>
-                </div>
+  return (
+    <section className="bg-white">
+      <div className="wrap band">
+        <h2 className="t-title max-w-[16ch]"><SplitText>We go deeper than the deliverable</SplitText></h2>
+        <p className="t-lead mt-6 max-w-[46ch] text-muted">
+          Good marketing starts with the mechanics of the business behind it.
+        </p>
 
-                <div className="space-y-24">
-                    {deepDives.map((dive, index) => (
-                        <motion.div
-                            key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.6 }}
-                            className={`flex flex-col ${index % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-10 lg:gap-16`}
-                        >
-                            <div className="flex-1">
-                                <span className="text-kestone-red font-bold tracking-widest uppercase text-sm mb-4 block">
-                                    {dive.subtitle}
-                                </span>
-                                <h3 className="text-3xl font-heading font-bold mb-6 text-kestone-black">
-                                    {dive.title}
-                                </h3>
-                                <p className="text-gray-600 leading-relaxed font-body mb-8 whitespace-pre-line text-lg">
-                                    {dive.content}
-                                </p>
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                    {dive.benefits.map((benefit, i) => (
-                                        <div key={i} className="flex items-center text-kestone-black font-medium">
-                                            <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center mr-3 text-kestone-red">
-                                                <Check size={14} />
-                                            </div>
-                                            {benefit}
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                            <div className="flex-1 relative h-[300px] lg:h-[400px] w-full bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 group">
-                                <div className="absolute inset-0 bg-blue-50/50 mix-blend-multiply z-10 opacity-20 pointer-events-none group-hover:opacity-10 transition-opacity duration-500" />
-                                <Image
-                                    src={dive.image}
-                                    alt={dive.title}
-                                    fill
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                    quality={90}
-                                />
-                            </div>
-                        </motion.div>
+        <div className="mt-20 space-y-24 md:space-y-32">
+          {deepDives.map((dive, i) => (
+            <Reveal key={dive.title}>
+              <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+                <ScrollMedia className={cn('aspect-[4/3]', i % 2 === 1 && 'lg:order-2')}>
+                  <Image src={dive.image} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="art-blue object-cover" />
+                </ScrollMedia>
+                <div>
+                  <h3 className="t-title">{dive.subtitle}</h3>
+                  <p className="mt-6 whitespace-pre-line text-[1.0625rem] leading-relaxed text-muted">{dive.content}</p>
+                  <ul className="mt-8 grid gap-x-8 sm:grid-cols-2">
+                    {dive.benefits.map((benefit) => (
+                      <li key={benefit} className="border-t border-line py-3 font-semibold">
+                        {benefit}
+                      </li>
                     ))}
+                  </ul>
                 </div>
-            </div>
-        </section>
-    );
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

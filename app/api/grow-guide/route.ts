@@ -437,7 +437,7 @@ export async function POST(req: NextRequest) {
                         </tr>
                         <tr>
                           <td style="background:#f9fafb;padding:24px;text-align:center;border-top:1px solid #e5e7eb;">
-                            <p style="margin:0;color:#9ca3af;font-size:12px;">MarkTale World · Dwarka, New Delhi</p>
+                            <p style="margin:0;color:#9ca3af;font-size:12px;">MarkTale World · Chattarpur, New Delhi</p>
                           </td>
                         </tr>
                       </table>
