@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
 import HeroSection from '../components/HeroSection';
+import NewYearBand from '../components/newyear/NewYearBand';
 import ClientStrip from '../components/home/ClientStrip';
 import WorkGallery from '../components/WorkGallery';
 import ServicesSection from '../components/ServicesSection';
@@ -20,6 +21,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <NewYearBand />
       <ClientStrip />
       <WorkGallery />
       <ServicesSection />

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { NEW_YEAR, NEW_YEAR_THEME } from '@/lib/newYear';
 
 /**
  * First-visit opener, once per browser session. Pure CSS, so it always clears itself;
@@ -19,6 +20,11 @@ export default function IntroLoader() {
           sizes="260px"
           className="intro-logo relative h-auto w-[min(62vw,340px)]"
         />
+        {NEW_YEAR_THEME && (
+          <p className="intro-logo absolute inset-x-0 top-full mt-5 text-center font-heading text-2xl font-semibold text-white">
+            Happy New Year {NEW_YEAR}
+          </p>
+        )}
       </div>
     </div>
   );

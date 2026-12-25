@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import SantaCap from './christmas/SantaCap';
+import PartyHat from './newyear/PartyHat';
 
 /** White wordmark, cropped to its edges, for dark backgrounds. Set the height through className. */
 export default function Logo({ className, priority }: { className?: string; priority?: boolean }) {
@@ -16,7 +16,7 @@ export default function Logo({ className, priority }: { className?: string; prio
         sizes="260px"
         className={cn('w-auto', className)}
       />
-      <SantaCap />
+      <PartyHat />
     </Link>
   );
 }

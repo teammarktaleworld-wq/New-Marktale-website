@@ -5,7 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BehavioralPopups from '@/components/BehavioralPopups';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
-import ChristmasSnowfall from '@/components/christmas/ChristmasSnowfall';
+import Confetti from '@/components/newyear/Confetti';
 import { JsonLd, siteSchema } from '@/lib/seo';
 import { services } from '@/lib/servicesData';
 
@@ -22,7 +22,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppFloat />
         <BehavioralPopups />
-        <ChristmasSnowfall />
+        <Confetti />
       </div>
     </MotionProvider>
   );
